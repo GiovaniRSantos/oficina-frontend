@@ -12,6 +12,9 @@ const schema = z.object({
 });
 type FormData = z.infer<typeof schema>;
 
+const DEFAULT_USERNAME = import.meta.env.VITE_DEFAULT_USERNAME ?? '';
+const DEFAULT_PASSWORD = import.meta.env.VITE_DEFAULT_PASSWORD ?? '';
+
 export default function LoginPage() {
   const { login } = useAuth();
   const [showPass, setShowPass] = useState(false);
@@ -22,7 +25,10 @@ export default function LoginPage() {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<FormData>({ resolver: zodResolver(schema) });
+  } = useForm<FormData>({
+    resolver: zodResolver(schema),
+    defaultValues: { username: DEFAULT_USERNAME, password: DEFAULT_PASSWORD },
+  });
 
   async function onSubmit(data: FormData) {
     setLoading(true);
@@ -75,7 +81,7 @@ export default function LoginPage() {
               <input
                 {...register('username')}
                 className={`input ${errors.username ? 'input-error' : ''}`}
-                placeholder="admin"
+                placeholder="Usuário"
                 autoComplete="username"
                 autoFocus
               />
